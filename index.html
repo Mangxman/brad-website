@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$BRAD - The Metamorphosis of the Meme Coin Era</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #FCD34D; 
+            color: #000000;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- CANVAS BLOCKCHAIN BACKGROUND --- */
+        #blockchainCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1; 
+            pointer-events: none;
+        }
+
+        /* --- CONTAINER KOIN JATUH DI BACKGROUND --- */
+        #coinContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2; 
+            overflow: hidden;
+        }
+
+        .bnb-coin {
+            position: absolute;
+            top: -60px;
+            background-image: url('bnb-removebg-preview.png'); 
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- PESAWAT MAJU KE KIRI & BALING-BALING TETAP DI KIRI DEPAN (MONCONG) --- */
+        .plane-wrapper {
+            position: absolute;
+            width: 280px; 
+            height: 185px;
+            z-index: 999; 
+            pointer-events: none;
+            top: 40px;
+            will-change: transform, left, top;
+        }
+
+        .propeller-blur {
+            position: absolute;
+            top: 54px;
+            left: -1px; 
+            width: 12px;
+            height: 105px;
+            z-index: 1000;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3), transparent);
+            border-left: 2px solid rgba(255, 255, 255, 0.6);
+            border-right: 2px solid rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            animation: spinPropeller 0.04s linear infinite;
+        }
+
+        .plane-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes spinPropeller {
+            0% { transform: scaleY(1); }
+            50% { transform: scaleY(-1); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* --- UTILITIES (Neo-Brutalism Style) --- */
+        .brutal-border { border: 4px solid #000000; }
+
+        .brutal-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            text-decoration: none;
+            color: #000000;
+            background-color: #FFF;
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+
+        .brutal-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #000000;
+        }
+
+        /* --- STICKY NAVBAR --- */
+        header {
+            background-color: #FFFDEE;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #000000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Bangers', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-box {
+            width: 45px;
+            height: 45px;
+            background-color: #FCD34D;
+            border: 3px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+        .nav-btn { padding: 8px 16px; background-color: #FCD34D; font-size: 0.9rem; }
+
+        /* --- MAIN SECTIONS STRUCTURE --- */
+        section {
+            min-height: calc(100vh - 80px);
+            padding: 80px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 4px solid #000000;
+            position: relative;
+            z-index: 10; 
+            background-color: transparent; 
+        }
+
+        section h2 {
+            font-family: 'Bangers', sans-serif;
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section-layout-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* --- 1. HOME SECTION --- */
+        #home { position: relative; }
+
+        .hero-container {
+            display: flex;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-left { flex: 1.2; padding-right: 40px; }
+        .hero-right { 
+            flex: 0.8; 
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-end; 
+            position: relative;
+            height: 500px;
+        }
+
+        /* --- CSS DANCING ANIMATION ENGINE FOR CZ & BRAD --- */
+        .cz-brad-dance-container {
+            width: 450px;
+            height: auto;
+            display: block;
+            transform-origin: bottom center;
+            animation: bradArmyDance 0.8s ease-in-out infinite alternate;
+            filter: drop-shadow(8px 8px 0px rgba(0,0,0,0.15));
+            will-change: transform;
+        }
+
+        .cz-brad-dance-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes bradArmyDance {
+            0% { transform: scale(1) rotate(-2deg) translateY(0); }
+            50% { transform: scale(1.03) scaleX(0.98) rotate(0deg) translateY(-8px); }
+            100% { transform: scale(1) rotate(2deg) translateY(0); }
+        }
+
+        .badge-banner {
+            background-color: #000000;
+            color: #FCD34D;
+            display: inline-block;
+            padding: 6px 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            transform: rotate(-1deg);
+        }
+
+        h1 {
+            font-family: 'Bangers', sans-serif;
+            font-size: 4.8rem;
+            line-height: 0.95;
+            text-transform: uppercase;
+            font-style: italic;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .sub-text { font-size: 1.2rem; font-weight: 500; margin-bottom: 35px; }
+        .sub-text strong { font-family: 'Bangers', sans-serif; font-size: 1.4rem; }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin-bottom: 25px;
+        }
+
+        .btn-large { width: 100%; padding: 16px; font-size: 1.3rem; background-color: #FCD34D; }
+        .btn-group-row { display: flex; gap: 15px; }
+
+        .btn-black {
+            flex: 1; background-color: #000000; color: #FCD34D;
+            padding: 14px; font-size: 1.1rem; font-family: 'Bangers', sans-serif;
+        }
+
+        .btn-white {
+            flex: 1; background-color: #FFFFFF;
+            padding: 14px; font-size: 1.1rem; font-family: 'Bangers', sans-serif;
+        }
+
+        .mini-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+        .btn-mini {
+            padding: 6px 12px; font-size: 0.85rem; background-color: #FFFFFF;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-mini img { width: 18px; height: 18px; object-fit: contain; border-radius: 2px; }
+
+        /* --- CONTRACT ADDRESS AREA --- */
+        .contract-address-section {
+            max-width: 500px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .contract-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #6B7280; 
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .contract-bar-box {
+            background-color: #FFFFFF;
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 52px;
+            overflow: hidden;
+        }
+
+        .contract-string {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0 15px;
+            color: #000000;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+
+        .copy-trigger-btn {
+            background-color: #000000;
+            color: #FCD34D;
+            font-family: 'Bangers', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            height: 100%;
+            padding: 0 25px;
+            border: none;
+            border-left: 4px solid #000000;
+            cursor: pointer;
+            transition: background-color 0.1s ease;
+        }
+
+        .copy-trigger-btn:hover { background-color: #1F2937; }
+        .copy-trigger-btn:active { color: #FFFFFF; }
+
+        .section-content {
+            max-width: 750px; padding: 30px; background-color: #FFFFFF; 
+            border: 4px solid #000000; box-shadow: 6px 6px 0px #000000; text-align: center;
+            width: 100%;
+        }
+        .section-content p { font-size: 1.3rem; font-weight: 500; margin-bottom: 15px; }
+
+        /* --- 2. GAME WORKSPACE STYLE --- */
+        .game-box {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto 0 auto;
+            background-color: #111827; 
+            border: 4px solid #000000;
+            box-shadow: 5px 5px 0px #000000;
+            overflow: hidden;
+        }
+
+        #gameCanvas {
+            background-color: #111827; 
+            display: block; width: 100%; height: 400px; cursor: none; 
+        }
+
+        .game-ui {
+            background-color: #000000; color: #FFFFFF; padding: 10px;
+            display: flex; justify-content: space-between;
+            font-family: 'Bangers', sans-serif; font-size: 1.3rem; letter-spacing: 1px;
+        }
+
+        .game-over-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 50; color: #FFFFFF;
+        }
+
+        .game-over-panel {
+            background-color: #FF5733; border: 4px solid #000000; box-shadow: 6px 6px 0px #000000;
+            padding: 25px; width: 80%; max-width: 380px; text-align: center;
+        }
+        .game-over-panel h3 { font-family: 'Bangers', sans-serif; font-size: 3rem; color: #000000; margin-bottom: 15px; -webkit-text-stroke: 1px #FFF; }
+        .game-over-panel p { font-size: 1.4rem; color: #FFFFFF; font-weight: 700; margin-bottom: 10px; }
+        .game-btn { margin-top: 15px; padding: 8px 20px; font-family: 'Bangers', sans-serif; font-size: 1.2rem; }
+
+        /* --- 3. FLOATING MASCOT CONTAINERS (440PX) --- */
+        .floating-mascot-container {
+            width: 440px; 
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .floating-mascot-container img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* --- 4. GALERI MEME FLEKSIBEL X GRID --- */
+        .meme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        .meme-card {
+            background-color: #FFFFFF;
+            border: 4px solid #000000;
+            box-shadow: 6px 6px 0px #000000;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.1s ease;
+        }
+
+        .meme-card:hover { 
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #000000;
+        }
+
+        .meme-card img {
+            width: 100%;
+            height: auto; 
+            display: block;
+            object-fit: contain; 
+        }
+
+        /* --- 5. VIDEO DISPLAY SECTION --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 25px;
+            max-width: 900px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        .video-wrapper {
+            background-color: #FFFFFF;
+            border: 4px solid #000000;
+            box-shadow: 6px 6px 0px #000000;
+            aspect-ratio: 16 / 9; 
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-wrapper iframe, .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: cover;
+        }
+
+        /* --- 6. COMMUNITY SECTION --- */
+        #community {
+            background-color: #111111; 
+            color: #FFFFFF;
+            width: 100%;
+        }
+
+        .community-container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .community-left {
+            flex: 1;
+            text-align: left;
+        }
+
+        .community-left h2 {
+            font-family: 'Bangers', sans-serif;
+            font-size: 5rem;
+            line-height: 0.95;
+            color: #FCD34D; 
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .community-left p {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            color: #E5E7EB;
+            margin-bottom: 25px;
+        }
+
+        .hype-tag {
+            font-family: 'Bangers', sans-serif;
+            font-size: 1.3rem;
+            color: #FCD34D;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hype-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #FCD34D;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .community-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-row-card {
+            background-color: #FFFFFF;
+            border: 4px solid #000000;
+            box-shadow: 5px 5px 0px #000000;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #000000;
+            transition: transform 0.1s ease;
+        }
+
+        .social-row-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #000000;
+        }
+
+        .social-info-block {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social-icon-box {
+            width: 45px;
+            height: 45px;
+            border: 3px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .social-text-block h4 {
+            font-family: 'Bangers', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .social-text-block p {
+            font-size: 0.9rem;
+            color: #4B5563;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .arrow-indicator { font-size: 1.3rem; font-weight: 700; }
+
+        .community-bottom-btn {
+            width: 100%;
+            padding: 16px;
+            font-family: 'Bangers', sans-serif;
+            font-size: 1.5rem;
+            background-color: #FCD34D;
+            margin-top: 10px;
+        }
+
+        /* --- FIX FIXED POSITION: FLOATING SPEAKER AUDIO BUTTON --- */
+        .audio-control-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #FFFDEE;
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            font-size: 1.8rem;
+            z-index: 99999; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .audio-control-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        /* --- RESPONSIVE LAYOUT --- */
+        @media (max-width: 968px) {
+            header { flex-direction: column; gap: 15px; padding: 15px; position: relative; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            section { padding: 60px 20px; }
+            .hero-container { flex-direction: column-reverse; text-align: center; }
+            .hero-left { padding-right: 0; margin-top: 40px; }
+            h1, section h2 { font-size: 3.5rem; }
+            .action-buttons, .contract-address-section { margin: 0 auto 30px auto; }
+            .mini-links { justify-content: center; }
+            .avatar-circle { width: 280px; height: 280px; }
+            .plane-wrapper { display: none; } 
+            .meme-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .video-grid { grid-template-columns: 1fr; gap: 15px; }
+            .community-container { flex-direction: column; text-align: center; gap: 30px; }
+            .community-left h2 { text-align: center; font-size: 3.5rem; }
+            .hype-tag { justify-content: center; }
+            
+            .floating-mascot-container, .cz-brad-dance-container { display: none; }
+            .hero-right { height: auto; }
+            .section-layout-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="musik.mp3" loop></audio>
+
+    <canvas id="blockchainCanvas"></canvas>
+    <div id="coinContainer"></div>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-box"><img src="katak.jpg" alt="Logo Brad"></div>
+            <span>$BRAD</span>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#game">Game</a>
+            <a href="#meme">Meme</a>
+            <a href="#video">Video</a>
+            <a href="#community">Community</a>
+        </nav>
+        <a href="https://four.meme/en" target="_blank" class="brutal-btn nav-btn">🚀 Buy on Four.meme</a>
+    </header>
+
+    <section id="home">
+        <div class="plane-wrapper" id="bradPlane">
+            <div class="propeller-blur"></div>
+            <img src="brad-removebg-preview.png" class="plane-img" alt="Brad Airplane">
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="badge-banner brutal-border">Pepe's Era Is Over · BNB Belongs To Brad</div>
+                <h1>The Metamorphosis Of<br>The Meme Coin Era Is<br>Here</h1>
+                <p class="sub-text"><strong>$BRAD</strong> arrived to dethrone the frog and rule BNB Chain.</p>
+                
+                <div class="action-buttons">
+                    <a href="https://four.meme/en" target="_blank" class="brutal-btn btn-large">🚀 Buy on Four.meme</a>
+                    <div class="btn-group-row">
+                        <a href="https://four.meme/en" target="_blank" class="brutal-btn btn-black">BUY $BRAD</a>
+                        <a href="https://bradtoken.io/" target="_blank" class="brutal-btn btn-white">OFFICIAL SITE</a>
+                    </div>
+                </div>
+                
+                <div class="mini-links">
+                    <a href="https://four.meme/en" target="_blank" class="brutal-btn btn-mini">🚀 Four.meme</a>
+                    <a href="https://bradtoken.io/" target="_blank" class="brutal-btn btn-mini">🌐 Website</a>
+                    <a href="https://pancakeswap.finance/swap?outputCurrency=0x3db1b406a4d50a841948765685ed42ed1f174444" target="_blank" class="brutal-btn btn-mini">
+                        <img src="pancake.jpg" alt="Pancake Logo"> PancakeSwap
+                    </a>
+                    <a href="https://dexscreener.com/bsc" target="_blank" class="brutal-btn btn-mini">
+                        <img src="dexscaner.jpg" alt="Dex Logo"> Dexscreener
+                    </a>
+                </div>
+
+                <div class="contract-address-section">
+                    <p class="contract-label">Contract Address</p>
+                    <div class="contract-bar-box">
+                        <span class="contract-string" id="caText">0x3db1b406a4d50a841948765685ed42ed1f174444</span>
+                        <button class="copy-trigger-btn" id="copyBtn">COPY</button>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="hero-right">
+                <div class="cz-brad-dance-container">
+                    <img src="CZBINANCE.png" alt="CZ and Brad Dancing Squad">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="game">
+        <h2>Brad Coin Catcher</h2>
+        <div class="section-layout-wrapper">
+            
+            <div class="section-content">
+                <p>Watch out! Do not let a single BNB coin touch the floor or it's GAME OVER!</p>
+                
+                <div class="game-box">
+                    <div class="game-over-overlay" id="gameOverMenu">
+                        <div class="game-over-panel">
+                            <h3>GAME OVER</h3>
+                            <p id="finalScoreText">YOUR SCORE: 0</p>
+                            <p id="highScoreText" style="color: #FCD34D;">HIGH SCORE: 0</p>
+                            <button id="restartBtn" class="brutal-btn game-btn" style="background-color: #FFF;">PLAY AGAIN</button>
+                        </div>
+                    </div>
+
+                    <div class="game-ui">
+                        <span id="scoreText">SCORE: 0</span>
+                        <span id="liveHighScoreText">HIGH SCORE: 0</span>
+                    </div>
+                    <canvas id="gameCanvas" width="600" height="400"></canvas>
+                </div>
+                <button id="startBtn" class="brutal-btn game-btn">START GAME</button>
+            </div>
+
+            <div class="floating-mascot-container" id="mascotGamer">
+                <img src="BRAD GAME.png" alt="Brad Gamer Mascot">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="meme">
+        <h2>Brad Meme Gallery</h2>
+        <div class="meme-grid">
+            <div class="meme-card"><img src="meme1.jpg" alt="Brad Meme 1"></div>
+            <div class="meme-card"><img src="meme2.jpg" alt="Brad Meme 2"></div>
+            <div class="meme-card"><img src="meme3.png" alt="Brad Meme 3"></div>
+            <div class="meme-card"><img src="meme4.jpg" alt="Brad Meme 4"></div>
+            <div class="meme-card"><img src="meme5.jpg" alt="Brad Meme 5"></div>
+            <div class="meme-card"><img src="meme6.jpg" alt="Brad Meme 6"></div>
+            <div class="meme-card"><img src="meme7.jpg" alt="Brad Meme 7"></div>
+            <div class="meme-card"><img src="meme8.jpg" alt="Brad Meme 8"></div>
+            <div class="meme-card"><img src="meme9.jpg" alt="Brad Meme 9"></div>
+        </div>
+    </section>
+
+    <section id="video">
+        <h2>Brad Video Showcase</h2>
+        <div class="section-layout-wrapper">
+            
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <iframe src="Video.mp4" allowfullscreen></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <video controls><source src="video1.mp4" type="video/mp4"></video>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="video4.mp4" allowfullscreen></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <video controls><source src="video2.mp4" type="video/mp4"></video>
+                </div>
+            </div>
+
+            <div class="floating-mascot-container" id="mascotNetflix">
+                <img src="BRAD2.png" alt="Brad Watching Netflix">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="community">
+        <div class="community-container">
+            <div class="community-left">
+                <h2>JOIN THE BRAD<br>ARMY</h2>
+                <p>Meme coins win on culture. You're not buying a token — you're enlisting in a war against the frog empire.</p>
+                <div class="hype-tag">
+                    <span class="hype-dot"></span> 24/7 HYPE ONLINE NOW
+                </div>
+            </div>
+
+            <div class="community-right">
+                <a href="https://t.me/Brad_bnb" target="_blank" class="social-row-card">
+                    <div class="social-info-block">
+                        <div class="social-icon-box" style="background-color: #38BDF8;">📱</div>
+                        <div class="social-text-block">
+                            <h4>TELEGRAM</h4>
+                            <p>Alpha leaks, memes, and daily frog bullying. t.me/Brad_bnb</p>
+                        </div>
+                    </div>
+                    <div class="arrow-indicator">➔</div>
+                </a>
+
+                <a href="https://x.com/LordBradBNB" target="_blank" class="social-row-card">
+                    <div class="social-info-block">
+                        <div class="social-icon-box" style="background-color: #000000; color: #FFF;">🐦</div>
+                        <div class="social-text-block">
+                            <h4>TWITTER / X</h4>
+                            <p>Quote-tweet Pepe into oblivion. Follow @LordBradBNB</p>
+                        </div>
+                    </div>
+                    <div class="arrow-indicator">➔</div>
+                </a>
+
+                <a href="https://bradtoken.io/" target="_blank" class="social-row-card">
+                    <div class="social-info-block">
+                        <div class="social-icon-box" style="background-color: #FBBF24;">🌐</div>
+                        <div class="social-text-block">
+                            <h4>OFFICIAL SITE</h4>
+                            <p>The yellow storm HQ. bradtoken.io</p>
+                        </div>
+                    </div>
+                    <div class="arrow-indicator">➔</div>
+                </a>
+
+                <a href="https://x.com/LordBradBNB" target="_blank" class="social-row-card">
+                    <div class="social-info-block">
+                        <div class="social-icon-box" style="background-color: #FCA5A5;">⚔️</div>
+                        <div class="social-text-block">
+                            <h4>MEME ARMY</h4>
+                            <p>You ARE the marketing. Make memes. Tag @LordBradBNB</p>
+                        </div>
+                    </div>
+                    <div class="arrow-indicator">➔</div>
+                </a>
+
+                <a href="https://four.meme/en" target="_blank" class="brutal-btn community-bottom-btn">🚀 Buy on Four.meme</a>
+            </div>
+        </div>
+    </section>
+
+    <button id="speakerBtn" class="audio-control-btn">🔇</button>
+
+    <script>
+        /* --- JS ENGINE: SMART CONTRACT COPY UTILITY --- */
+        const copyBtn = document.getElementById('copyBtn');
+        const caText = document.getElementById('caText').innerText;
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(caText).then(() => {
+                copyBtn.innerText = "COPIED!";
+                setTimeout(() => { copyBtn.innerText = "COPY"; }, 2000);
+            }).catch(err => { console.error("Clipboard copy failed: ", err); });
+        });
+
+        /* --- JS ENGINE: ANIMATIONS LOOP --- */
+        const planeNode = document.getElementById('bradPlane');
+        const mGamer = document.getElementById('mascotGamer');
+        const mNetflix = document.getElementById('mascotNetflix');
+        
+        let screenWidth = window.innerWidth;
+        let planeX = screenWidth + 100; 
+        let planeBaseY = 40; let planeSpeed = 1.6; let angleGlobal = 0;
+
+        function loopAnimations() {
+            screenWidth = window.innerWidth; angleGlobal += 0.03;
+
+            planeX -= planeSpeed;
+            let planeY = planeBaseY + Math.sin(angleGlobal) * 20; 
+            planeNode.style.top = planeY + 'px'; planeNode.style.left = planeX + 'px';
+            if (planeX < -320) { planeX = screenWidth + 100; }
+
+            let bobGamer = Math.sin(angleGlobal * 1.2) * 15;
+            mGamer.style.transform = `translateY(${bobGamer}px)`;
+
+            let bobNetflix = Math.cos(angleGlobal * 0.9) * 18;
+            mNetflix.style.transform = `translateY(${bobNetflix}px)`;
+
+            requestAnimationFrame(loopAnimations);
+        }
+        loopAnimations();
+
+        /* --- JS CONTROLLER MUSIK --- */
+        const bgMusic = document.getElementById('bgMusic');
+        const speakerBtn = document.getElementById('speakerBtn');
+        let isMuted = true;
+        speakerBtn.addEventListener('click', () => {
+            if (isMuted) {
+                bgMusic.play().catch(err => console.log("Audio contextual trigger required"));
+                speakerBtn.innerText = "🔊"; isMuted = false;
+            } else {
+                bgMusic.pause(); speakerBtn.innerText = "🔇"; isMuted = true;
+            }
+        });
+
+        /* --- JS BACKGROUND COINS --- */
+        const coinContainer = document.getElementById('coinContainer');
+        function createBgCoin() {
+            if (coinContainer.children.length >= 20) return;
+            const coin = document.createElement('div');
+            coin.className = 'bnb-coin'; coin.style.left = Math.random() * 95 + '%';
+            const duration = Math.random() * 3 + 4; coin.style.animationDuration = duration + 's';
+            const size = Math.random() * 15 + 25; coin.style.width = size + 'px'; coin.style.height = size + 'px';
+            setTimeout(() => { coin.remove(); }, duration * 1000);
+            coinContainer.appendChild(coin);
+        }
+        setInterval(createBgCoin, 600);
+
+        /* --- JS BLOCKCHAIN NETWORK --- */
+        const canvas = document.getElementById('blockchainCanvas'); const ctx = canvas.getContext('2d');
+        let nodes = []; const numNodes = 40; const maxDistance = 120;
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        class Node {
+            constructor() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.6; this.vy = (Math.random() - 0.5) * 0.6; this.radius = 4;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.fillStyle = '#000000'; ctx.fill(); }
+        }
+        for (let i = 0; i < numNodes; i++) { nodes.push(new Node()); }
+        function animateBlockchain() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); nodes.forEach(node => { node.update(); node.draw(); });
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x; const dy = nodes[i].y - nodes[j].y; const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < maxDistance) {
+                        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = `rgba(0, 0, 0, ${1 - distance / maxDistance})`; ctx.lineWidth = 1.5; ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateBlockchain);
+        }
+        animateBlockchain();
+
+        /* --- CORE GAME ENGINE --- */
+        const gameCanvas = document.getElementById('gameCanvas'); const gCtx = gameCanvas.getContext('2d');
+        const scoreText = document.getElementById('scoreText'); const liveHighScoreText = document.getElementById('liveHighScoreText');
+        const startBtn = document.getElementById('startBtn'); const restartBtn = document.getElementById('restartBtn');
+        const gameOverMenu = document.getElementById('gameOverMenu');
+        const finalScoreText = document.getElementById('finalScoreText'); const highScoreText = document.getElementById('highScoreText');
+
+        const frogImg = new Image(); frogImg.src = 'katak.jpg'; 
+        const gameCoinImg = new Image(); gameCoinImg.src = 'bnb-removebg-preview.png';
+
+        let score = 0; let isPlaying = false; let gameLoopId;
+        let storedHighScore = localStorage.getItem('brad_highscore') ? parseInt(localStorage.getItem('brad_highscore')) : 0;
+        liveHighScoreText.innerText = "HIGH SCORE: " + storedHighScore;
+
+        const player = { x: 260, y: 320, width: 75, height: 75 };
+        const fallingCoin = { x: Math.random() * 550, y: -50, size: 40, speed: 4 };
+
+        let candlesticks = []; const numCandles = 15; const candleWidth = 24; const candleSpacing = 40;
+        function initCandlesticks() {
+            candlesticks = [];
+            for (let i = 0; i < numCandles; i++) {
+                let isBullish = Math.random() > 0.4; let openPrice = Math.random() * 150 + 100;
+                let closePrice = isBullish ? openPrice + Math.random() * 60 : openPrice - Math.random() * 60;
+                candlesticks.push({
+                    x: i * candleSpacing + 20, open: openPrice, close: closePrice,
+                    high: Math.max(openPrice, closePrice) + Math.random() * 30, low: Math.min(openPrice, closePrice) - Math.random() * 30,
+                    isBull: isBullish, speed: (Math.random() * 0.4 + 0.2) * (Math.random() > 0.5 ? 1 : -1)
+                });
+            }
+        }
+        initCandlesticks();
+
+        function updateCandlesticks() {
+            candlesticks.forEach(candle => {
+                candle.open += candle.speed; candle.close += candle.speed; candle.high += candle.speed; candle.low += candle.speed;
+                if (candle.high > gameCanvas.height - 50 || candle.low < 40) { candle.speed *= -1; }
+            });
+        }
+
+        function drawCandlestickBackground() {
+            gCtx.strokeStyle = 'rgba(255, 255, 255, 0.04)'; gCtx.lineWidth = 1;
+            for(let i = 0; i < gameCanvas.width; i += 40) { gCtx.beginPath(); gCtx.moveTo(i, 0); gCtx.lineTo(i, gameCanvas.height); gCtx.stroke(); }
+            for(let j = 0; j < gameCanvas.height; j += 40) { gCtx.beginPath(); gCtx.moveTo(0, j); gCtx.lineTo(gameCanvas.width, j); gCtx.stroke(); }
+            gCtx.fillStyle = 'rgba(255, 255, 255, 0.15)'; gCtx.font = '700 24px "Space Grotesk", sans-serif'; gCtx.fillText("BRAD / BNB", 20, 45);
+
+            candlesticks.forEach(candle => {
+                gCtx.strokeStyle = candle.isBull ? '#10B981' : '#EF4444'; gCtx.fillStyle = candle.isBull ? '#10B981' : '#EF4444'; gCtx.lineWidth = 2;
+                gCtx.beginPath(); gCtx.moveTo(candle.x + candleWidth / 2, candle.high); gCtx.lineTo(candle.x + candleWidth / 2, candle.low); gCtx.stroke();
+                let bodyHeight = candle.close - candle.open; gCtx.fillRect(candle.x, candle.open, candleWidth, bodyHeight);
+            });
+        }
+
+        gameCanvas.addEventListener('mousemove', (e) => {
+            const rect = gameCanvas.getBoundingClientRect();
+            const rootX = e.clientX - rect.left; const scaleX = gameCanvas.width / rect.width;
+            player.x = (rootX * scaleX) - (player.width / 2);
+            if (player.x < 0) player.x = 0; if (player.x > gameCanvas.width - player.width) player.x = gameCanvas.width - player.width;
+        });
+
+        function updateGame() {
+            updateCandlesticks(); fallingCoin.y += fallingCoin.speed;
+            if (fallingCoin.y > gameCanvas.height - 20) { triggerGameOver(); return; }
+            if (
+                fallingCoin.x < player.x + player.width && fallingCoin.x + fallingCoin.size > player.x &&
+                fallingCoin.y < player.y + player.height && fallingCoin.y + fallingCoin.size > player.y
+            ) {
+                score += 10; scoreText.innerText = "SCORE: " + score; fallingCoin.speed += 0.35; resetCoinPosition();
+            }
+        }
+
+        function resetCoinPosition() { fallingCoin.x = Math.random() * (gameCanvas.width - fallingCoin.size); fallingCoin.y = -50; }
+
+        function triggerGameOver() {
+            isPlaying = false; cancelAnimationFrame(gameLoopId);
+            if (score > storedHighScore) {
+                storedHighScore = score; localStorage.setItem('brad_highscore', storedHighScore);
+                liveHighScoreText.innerText = "HIGH SCORE: " + storedHighScore;
+            }
+            finalScoreText.innerText = "YOUR SCORE: " + score; highScoreText.innerText = "HIGH SCORE: " + storedHighScore;
+            gameOverMenu.style.display = 'flex';
+        }
+
+        function drawGame() {
+            gCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height); drawCandlestickBackground();
+            gCtx.fillStyle = '#34D399'; gCtx.fillRect(0, 370, gameCanvas.width, 30);
+            gCtx.drawImage(frogImg, player.x, player.y, player.width, player.height);
+            gCtx.drawImage(gameCoinImg, fallingCoin.x, fallingCoin.y, fallingCoin.size, fallingCoin.size);
+        }
+
+        function gameLoop() { updateGame(); drawGame(); if (isPlaying) { gameLoopId = requestAnimationFrame(gameLoop); } }
+
+        function renderInitialFrame() {
+            gCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height); drawCandlestickBackground();
+            gCtx.fillStyle = '#34D399'; gCtx.fillRect(0, 370, gameCanvas.width, 30);
+            gCtx.drawImage(frogImg, player.x, player.y, player.width, player.height);
+        }
+
+        function initNewGame() {
+            gameOverMenu.style.display = 'none'; score = 0; fallingCoin.speed = 4.5; scoreText.innerText = "SCORE: 0";
+            resetCoinPosition(); isPlaying = true; gameLoop();
+        }
+
+        startBtn.addEventListener('click', () => { if(!isPlaying) initNewGame(); });
+        restartBtn.addEventListener('click', initNewGame);
+        frogImg.onload = renderInitialFrame; gameCoinImg.onload = renderInitialFrame;
+    </script>
+</body>
+</html>
